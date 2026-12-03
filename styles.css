@@ -1226,23 +1226,34 @@ button { font: inherit; }
   }
 }
 /* Clickable Animation Blueprint card on the main page */
+/* Center the Blueprint node on the main page */
+.animation-bp-section {
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+/* Compact, vertical UE5-style Blueprint node */
 .animation-bp-card {
   display: block;
-  margin-top: 32px;
+  width: min(240px, 100%);
   overflow: hidden;
-  border: 1px solid #394239;
-  border-radius: 8px;
-  background: var(--panel);
+  border: 1px solid #414b43;
+  border-top: 3px solid var(--green);
+  border-radius: 5px;
+  background: #202622;
   color: var(--text);
   text-decoration: none;
+  box-shadow: 0 8px 22px #0006;
   transition: transform .2s, border-color .2s, box-shadow .2s;
 }
 
 .animation-bp-card:hover,
 .animation-bp-card:focus-visible {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--green);
-  box-shadow: 0 12px 35px #0006;
+  box-shadow: 0 12px 28px #0008;
 }
 
 .animation-bp-card:focus-visible {
@@ -1253,31 +1264,34 @@ button { font: inherit; }
 .animation-bp-image {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  background: #202820;
+  background: #171b18;
 }
 
 .animation-bp-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 15px 17px;
+  display: block;
+  padding: 11px 12px 12px;
+  border-top: 1px solid #394239;
 }
 
 .animation-bp-caption strong {
   display: block;
-  font-size: 14px;
+  margin-bottom: 6px;
+  font: 9px var(--mono);
+  letter-spacing: .04em;
 }
 
 .animation-bp-caption span {
   color: var(--muted);
-  font: 9px var(--mono);
-  letter-spacing: .06em;
+  font: 8px var(--mono);
+  letter-spacing: .05em;
 }
 
 .animation-bp-arrow {
+  display: block;
+  margin-top: 10px;
   color: var(--green) !important;
-  font-size: 18px !important;
+  text-align: right;
+  font-size: 14px !important;
 }

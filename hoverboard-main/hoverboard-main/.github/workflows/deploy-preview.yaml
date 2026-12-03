@@ -1,0 +1,76 @@
+name: Deploy Preview
+on: pull_request
+
+permissions: {}
+
+jobs:
+  # Shows each error on its file in the pull request, and runs for pull requests from forks too.
+  validate_config:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: package.json
+          check-latest: true
+      - run: npm ci
+      - run: ./hb config validate
+
+  build_and_preview:
+    needs: validate_config
+    # Pull requests from forks cannot get a token to deploy.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    # `./hb setup-github` lets any branch deploy in this environment.
+    environment:
+      name: preview
+      url: ${{ steps.preview.outputs.details_url }}
+    # Shared with destroy-preview.yaml, so a closed pull request's channel isn't redeployed.
+    concurrency:
+      group: deploy-preview-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      # action-hosting-deploy adds a check run and comments the preview link.
+      checks: write
+      pull-requests: write
+      # Lets abraham/firebase-wif request a GitHub OIDC token for Workload Identity Federation.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: package.json
+          check-latest: true
+      - run: npm ci
+      # Fails when packages/config has no site.json, so a fork doesn't deploy the demo site.
+      - id: project
+        run: |
+          id=$(./hb config project-id)
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+        env:
+          HB_DEMO: ${{ vars.HB_DEMO }}
+      # `./hb setup-github` sets these variables. See docs/tutorials/04-deploy.md.
+      - id: wif
+        uses: abraham/firebase-wif@v0.3.1
+        with:
+          workload_identity_provider: '${{ vars.FIREBASE_WIF_PROVIDER }}'
+          service_account: '${{ vars.FIREBASE_WIF_SERVICE_ACCOUNT }}'
+          project_id: '${{ steps.project.outputs.id }}'
+      # The build renders each page from the site's content in Firestore.
+      - run: npm run build
+        env:
+          FIRESTORE_TARGET: production
+      - id: preview
+        uses: FirebaseExtended/action-hosting-deploy@v0.11.0
+        with:
+          repoToken: '${{ secrets.GITHUB_TOKEN }}'
+          projectId: '${{ steps.project.outputs.id }}'
+          firebaseServiceAccount: '${{ steps.wif.outputs.credentials_json }}'
+          expires: 1d

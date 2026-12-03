@@ -1264,7 +1264,7 @@ button { font: inherit; }
 .animation-bp-image {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 5;
+  height: 300px; /* Increase this value to make it taller */
   object-fit: cover;
   background: #171b18;
 }

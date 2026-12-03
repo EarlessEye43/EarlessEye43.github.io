@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111411">
-  <meta name="description" content="Animation portfolio of Connor McIntyre-Granger. Explore animation work by year and personal projects.">
-  <title>Connor McIntyre-Granger — Animation Portfolio</title>
+  <meta name="description" content="Connor Mcintyre-Granger — Technical Animator. Explore animation work, gameplay animations, and technical animation projects.">
+  <title>Connor Mcintyre-Granger — Technical Animator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,13 +13,14 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="Connor McIntyre-Granger home">
+    <a class="brand" href="#home" aria-label="Connor Mcintyre-Granger home">
       <span class="brand-mark">CMG<span>.</span></span>
-      <span>ANIMATION PORTFOLIO</span>
+      <span>TECHNICAL ANIMATOR</span>
     </a>
 
     <nav aria-label="Main navigation">
-      <a href="#graph">Portfolio graph</a>
+      <a href="#showreel">Showreel</a>
+      <a href="#graph">Portfolio</a>
       <a href="#about">About</a>
     </nav>
 
@@ -29,33 +30,59 @@
   <main>
     <section class="hero section-wrap" id="home">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span> ANIMATION PORTFOLIO</div>
-        <h1>Ideas become<br><span>things that move.</span></h1>
+        <div class="eyebrow"><span class="status-dot"></span> ANIMATION · RIGGING · TOOLS</div>
+        <h1>Connor Mcintyre-Granger<br><span>Technical Animator</span></h1>
         <p class="hero-description">
-          I’m Connor McIntyre-Granger. Explore my animation work by year,
-          or take a look at projects I’ve made independently.
+          I build expressive animation systems, practical technical solutions,
+          and tools that support great creative work.
         </p>
-        <a class="button button-primary" href="#graph">Explore the graph <span>↓</span></a>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#showreel">Watch showreel <span>↓</span></a>
+          <a class="text-link" href="mailto:YOUR_EMAIL@example.com">Get in touch <span>↗</span></a>
+        </div>
       </div>
 
       <aside class="hero-aside">
-        <span class="mono-label">PORTFOLIO INDEX</span>
-        <p>Three years of animation<br>Personal projects<br>Selected experiments</p>
+        <span class="mono-label">FOCUS AREAS</span>
+        <p>Gameplay animation<br>Technical animation<br>Rigging &amp; tools</p>
         <div class="aside-rule"></div>
         <span class="mono-label">PORTFOLIO</span>
         <p><a class="inline-link" href="https://EarlessEye43.github.io">EarlessEye43.github.io ↗</a></p>
       </aside>
     </section>
 
+    <section class="showreel-section section-wrap" id="showreel">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">FEATURED REEL</div>
+          <h2>Animation showreel.</h2>
+        </div>
+        <p class="heading-note">A selection of animation and technical work.</p>
+      </div>
+
+      <div class="showreel-frame" id="showreelFrame">
+        <div class="showreel-placeholder" id="showreelPlaceholder">
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <span class="placeholder-title">SHOWREEL PLACEHOLDER</span>
+          <span class="placeholder-help">Add a video URL in <code>showreel.js</code></span>
+        </div>
+        <div class="showreel-video" id="showreelVideo"></div>
+        <div class="showreel-caption">
+          <span>CONNOR MCINTYRE-GRANGER · TECHNICAL ANIMATOR</span>
+          <span>SHOWREEL <span class="accent-text">/ 2026</span></span>
+        </div>
+      </div>
+    </section>
+
     <section class="graph-section section-wrap" id="graph">
       <div class="section-heading">
         <div>
           <div class="eyebrow">PORTFOLIO / CONTENT GRAPH</div>
-          <h2>Choose a path through the work.</h2>
+          <h2>Explore the work.</h2>
         </div>
         <p class="heading-note">
-          Select a node to open its portfolio page. Drag to pan or use the
-          controls to explore the graph.
+          Select a node to open it. Choose Personal Projects to reveal its
+          connected project categories.
         </p>
       </div>
 
@@ -65,81 +92,104 @@
             <span class="tab-icon">⌘</span> PORTFOLIO_INDEX <span class="tab-close">×</span>
           </div>
           <div class="graph-tools">
-            <span class="graph-indicator"><i></i> PORTFOLIO GRAPH</span>
-            <button class="tool-button" id="zoomOut" aria-label="Zoom out">−</button>
+            <span class="graph-indicator"><i></i> INTERACTIVE GRAPH</span>
+            <button class="tool-button" id="zoomOut" type="button" aria-label="Zoom out">−</button>
             <span class="zoom-value" id="zoomValue">100%</span>
-            <button class="tool-button" id="zoomIn" aria-label="Zoom in">+</button>
-            <button class="tool-button fit-button" id="fitGraph" aria-label="Reset graph view">Fit</button>
+            <button class="tool-button" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+            <button class="tool-button fit-button" id="fitGraph" type="button" aria-label="Reset graph view">Fit</button>
           </div>
         </div>
 
         <div class="graph-viewport" id="graphViewport"
-             aria-label="Interactive portfolio graph. Drag to pan, scroll to zoom, or select a section node.">
+             aria-label="Interactive Blueprint-style portfolio graph. Use mouse or touch to explore.">
           <div class="graph-canvas" id="graphCanvas">
-            <svg class="wires" viewBox="0 0 1000 430" aria-hidden="true">
-              <path class="wire wire-white" d="M 220 208 C 268 208, 250 98, 305 98"/>
-              <path class="wire wire-blue" d="M 220 208 C 276 208, 256 176, 305 176"/>
-              <path class="wire wire-purple" d="M 220 208 C 272 208, 259 254, 305 254"/>
-              <path class="wire wire-orange" d="M 220 208 C 268 208, 255 332, 305 332"/>
-              <circle class="wire-dot dot-blue" cx="264" cy="208" r="4"/>
-              <circle class="wire-dot dot-purple" cx="278" cy="208" r="4"/>
-              <circle class="wire-dot dot-orange" cx="290" cy="208" r="4"/>
+            <svg class="wires" viewBox="0 0 1000 460" aria-hidden="true">
+              <path class="wire wire-blue" d="M 245 218 C 292 218, 283 143, 335 143"/>
+              <path class="wire wire-orange" d="M 245 218 C 292 218, 283 286, 335 286"/>
+              <path class="wire wire-purple child-wire" d="M 555 286 C 598 286, 594 250, 640 250"/>
+              <path class="wire wire-green child-wire" d="M 555 286 C 598 286, 594 336, 640 336"/>
+              <circle class="wire-dot dot-blue" cx="290" cy="205" r="4"/>
+              <circle class="wire-dot dot-orange" cx="290" cy="230" r="4"/>
+              <circle class="wire-dot dot-purple child-wire" cx="598" cy="270" r="4"/>
+              <circle class="wire-dot dot-green child-wire" cx="598" cy="318" r="4"/>
             </svg>
 
             <div class="graph-root">
               <span class="node-title"><span class="node-symbol">▶</span> PORTFOLIO · START</span>
-              <span class="node-body">Connor McIntyre-Granger</span>
+              <span class="node-body">Connor Mcintyre-Granger</span>
               <span class="pin-row"><i class="pin pin-white"></i> Animation work</span>
               <span class="pin output"><i class="pin pin-white"></i> Browse portfolio</span>
             </div>
 
-            <a class="category-node node-year-one"
-               href="https://EarlessEye43.github.io/first-year.html"
-               data-detail="Open the first-year portfolio: early animation exercises, studies, and experiments.">
-              <span class="node-title"><span class="node-symbol">01</span> FIRST YEAR</span>
-              <span class="node-body">Foundations &amp; first studies</span>
-              <span class="pin-row"><i class="pin pin-white"></i> View first-year work</span>
-              <span class="node-open">OPEN SECTION <span>↗</span></span>
-            </a>
-
-            <a class="category-node node-year-two"
-               href="https://EarlessEye43.github.io/second-year.html"
-               data-detail="Open the second-year portfolio: developing technique, character, timing, and storytelling.">
-              <span class="node-title"><span class="node-symbol">02</span> SECOND YEAR</span>
-              <span class="node-body">Technique &amp; exploration</span>
-              <span class="pin-row"><i class="pin pin-blue"></i> View second-year work</span>
-              <span class="node-open">OPEN SECTION <span>↗</span></span>
-            </a>
-
-            <a class="category-node node-year-three"
-               href="https://EarlessEye43.github.io/third-year.html"
-               data-detail="Open the third-year portfolio: more developed animation projects and production work.">
+            <a class="category-node node-third-year"
+               href="third-year.html"
+               data-detail="Open the Third Year portfolio.">
               <span class="node-title"><span class="node-symbol">03</span> THIRD YEAR</span>
-              <span class="node-body">Polished animation projects</span>
-              <span class="pin-row"><i class="pin pin-purple"></i> View third-year work</span>
+              <span class="node-body">Animation projects &amp; studies</span>
+              <span class="pin-row"><i class="pin pin-blue"></i> View third-year work</span>
               <span class="node-open">OPEN SECTION <span>↗</span></span>
             </a>
 
-            <a class="category-node node-personal"
-               href="https://EarlessEye43.github.io/personal-projects.html"
-               data-detail="Explore independent projects, experiments, and animation made outside coursework.">
+            <button class="category-node node-personal"
+                    id="personalToggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="personalChildren"
+                    data-detail="Click to reveal Gameplay Animations and Tech Animations.">
               <span class="node-title"><span class="node-symbol">✦</span> PERSONAL PROJECTS</span>
               <span class="node-body">Independent work &amp; experiments</span>
-              <span class="pin-row"><i class="pin pin-orange"></i> View personal projects</span>
-              <span class="node-open">OPEN SECTION <span>↗</span></span>
-            </a>
+              <span class="pin-row"><i class="pin pin-orange"></i> Expand project types</span>
+              <span class="node-open">CLICK TO EXPAND <span class="expand-indicator">＋</span></span>
+            </button>
+
+            <div class="personal-children" id="personalChildren" aria-hidden="true">
+              <a class="category-node child-node node-gameplay"
+                 href="gameplay-animations.html"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 tabindex="-1"
+                 data-detail="Open Gameplay Animations in a new tab.">
+                <span class="node-title"><span class="node-symbol">∿</span> GAMEPLAY ANIMATIONS</span>
+                <span class="node-body">Character motion &amp; gameplay</span>
+                <span class="pin-row"><i class="pin pin-purple"></i> View gameplay work</span>
+                <span class="node-open">OPEN IN NEW TAB <span>↗</span></span>
+              </a>
+
+              <a class="category-node child-node node-tech"
+                 href="tech-animations.html"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 tabindex="-1"
+                 data-detail="Open Tech Animations in a new tab.">
+                <span class="node-title"><span class="node-symbol">ƒ</span> TECH ANIMATIONS</span>
+                <span class="node-body">Animation systems &amp; tools</span>
+                <span class="pin-row"><i class="pin pin-green"></i> View technical work</span>
+                <span class="node-open">OPEN IN NEW TAB <span>↗</span></span>
+              </a>
+            </div>
           </div>
 
           <div class="graph-tooltip" id="graphTooltip" role="status" aria-live="polite">
-            Select a section node to open its projects.
+            Select a node to explore the portfolio.
           </div>
           <div class="graph-hint">DRAG TO PAN <span>·</span> SCROLL TO ZOOM <span>·</span> SELECT A NODE</div>
         </div>
 
         <div class="graph-status">
-          <span><i class="status-square"></i> 4 portfolio sections</span>
-          <span>Each node opens a separate page</span>
-          <span class="graph-status-right">INTERACTIVE CONTENT MAP</span>
+          <span><i class="status-square"></i> 2 main sections</span>
+          <span>Personal Projects expands into two categories</span>
+          <span class="graph-status-right">BLUEPRINT-STYLE CONTENT MAP</span>
+        </div>
+      </div>
+
+      <div class="mobile-category-links" aria-label="Portfolio sections">
+        <a href="third-year.html">Third Year <span>↗</span></a>
+        <button type="button" id="mobilePersonalToggle" aria-expanded="false">
+          Personal Projects <span>＋</span>
+        </button>
+        <div class="mobile-children" id="mobileChildren" hidden>
+          <a href="gameplay-animations.html" target="_blank" rel="noopener noreferrer">Gameplay Animations <span>↗</span></a>
+          <a href="tech-animations.html" target="_blank" rel="noopener noreferrer">Tech Animations <span>↗</span></a>
         </div>
       </div>
     </section>
@@ -147,13 +197,13 @@
     <section class="about-section section-wrap" id="about">
       <div class="about-intro">
         <div class="eyebrow">ABOUT</div>
-        <h2>Animation, experiments,<br><span>and everything between.</span></h2>
+        <h2>Technical problem-solving.<br><span>Animation with intention.</span></h2>
       </div>
       <div class="about-copy">
         <p>
-          Welcome to my animation portfolio. Use the graph above to browse work
-          from each year and personal projects. Project cards are ready for
-          thumbnails, descriptions, and links to videos or other media.
+          I’m a technical animator interested in the space between animation,
+          tools, and production. Browse my Third Year work or expand Personal
+          Projects to see gameplay and technical animation categories.
         </p>
         <a class="text-link" href="mailto:YOUR_EMAIL@example.com">Get in touch <span>↗</span></a>
       </div>
@@ -162,9 +212,9 @@
     <section class="cta-section section-wrap">
       <div class="cta-card">
         <div class="cta-orbit" aria-hidden="true"></div>
-        <div class="eyebrow"><span class="status-dot"></span> THANKS FOR VISITING</div>
-        <h2>Have a project in mind?</h2>
-        <p>Get in touch to talk about animation, collaboration, or a new opportunity.</p>
+        <div class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR OPPORTUNITIES</div>
+        <h2>Let’s make something move.</h2>
+        <p>Get in touch to discuss animation, technical animation, or collaboration.</p>
         <a class="button button-primary" href="mailto:YOUR_EMAIL@example.com">
           Contact Connor <span>↗</span>
         </a>
@@ -176,10 +226,11 @@
     <a class="brand" href="#home" aria-label="Back to top">
       <span class="brand-mark">CMG<span>.</span></span>
     </a>
-    <span>© <span id="year"></span> Connor McIntyre-Granger</span>
+    <span>© <span id="year"></span> Connor Mcintyre-Granger · Technical Animator</span>
     <a href="https://EarlessEye43.github.io">EARLESSEYE43.GITHUB.IO <span>↗</span></a>
   </footer>
 
   <script src="script.js"></script>
+  <script src="showreel.js"></script>
 </body>
 </html>

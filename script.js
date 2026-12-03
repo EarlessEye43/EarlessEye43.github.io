@@ -22,13 +22,8 @@ if (viewport && canvas && zoomLabel) {
     renderGraph();
   }
 
-  document.querySelector("#zoomIn")?.addEventListener("click", () => {
-    setZoom(zoom + 0.1);
-  });
-
-  document.querySelector("#zoomOut")?.addEventListener("click", () => {
-    setZoom(zoom - 0.1);
-  });
+  document.querySelector("#zoomIn")?.addEventListener("click", () => setZoom(zoom + 0.1));
+  document.querySelector("#zoomOut")?.addEventListener("click", () => setZoom(zoom - 0.1));
 
   document.querySelector("#fitGraph")?.addEventListener("click", () => {
     zoom = 1;
@@ -67,25 +62,61 @@ if (viewport && canvas && zoomLabel) {
   viewport.addEventListener("pointerup", stopDragging);
   viewport.addEventListener("pointercancel", stopDragging);
 
-  if (tooltip) {
-    document.querySelectorAll(".category-node").forEach((node) => {
-      const showTooltip = () => {
-        tooltip.textContent = node.dataset.detail;
-      };
+  document.querySelectorAll(".category-node[data-detail]").forEach((node) => {
+    const show = () => {
+      if (tooltip) tooltip.textContent = node.dataset.detail;
+    };
 
-      const resetTooltip = () => {
-        tooltip.textContent = "Select a section node to open its projects.";
-      };
+    const reset = () => {
+      if (tooltip) tooltip.textContent = "Select a node to explore the portfolio.";
+    };
 
-      node.addEventListener("mouseenter", showTooltip);
-      node.addEventListener("focus", showTooltip);
-      node.addEventListener("mouseleave", resetTooltip);
-      node.addEventListener("blur", resetTooltip);
-    });
-  }
+    node.addEventListener("mouseenter", show);
+    node.addEventListener("focus", show);
+    node.addEventListener("mouseleave", reset);
+    node.addEventListener("blur", reset);
+  });
 
   renderGraph();
 }
+
+function setPersonalExpanded(expanded) {
+  const toggle = document.querySelector("#personalToggle");
+  const children = document.querySelector("#personalChildren");
+  const mobileToggle = document.querySelector("#mobilePersonalToggle");
+  const mobileChildren = document.querySelector("#mobileChildren");
+
+  if (toggle && children) {
+    toggle.setAttribute("aria-expanded", String(expanded));
+    children.classList.toggle("is-expanded", expanded);
+    children.setAttribute("aria-hidden", String(!expanded));
+
+    children.querySelectorAll("a").forEach((link) => {
+      link.tabIndex = expanded ? 0 : -1;
+    });
+
+    const indicator = toggle.querySelector(".expand-indicator");
+    if (indicator) indicator.textContent = expanded ? "−" : "＋";
+  }
+
+  if (mobileToggle && mobileChildren) {
+    mobileToggle.setAttribute("aria-expanded", String(expanded));
+    mobileChildren.hidden = !expanded;
+    mobileToggle.querySelector("span").textContent = expanded ? "−" : "＋";
+  }
+}
+
+document.querySelector("#personalToggle")?.addEventListener("click", () => {
+  const expanded =
+    document.querySelector("#personalToggle").getAttribute("aria-expanded") === "true";
+  setPersonalExpanded(!expanded);
+});
+
+document.querySelector("#mobilePersonalToggle")?.addEventListener("click", () => {
+  const expanded =
+    document.querySelector("#mobilePersonalToggle").getAttribute("aria-expanded") === "true";
+  setPersonalExpanded(!expanded);
+});
 
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();

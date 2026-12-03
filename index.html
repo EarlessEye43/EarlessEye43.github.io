@@ -10,7 +10,66 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .animation-bp-card {
+      display: block;
+      margin-top: 32px;
+      overflow: hidden;
+      border: 1px solid #394239;
+      border-radius: 7px;
+      background: #171b18;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .animation-bp-card:hover,
+    .animation-bp-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: #b7ef67;
+      box-shadow: 0 12px 35px #0006;
+    }
+
+    .animation-bp-card:focus-visible {
+      outline: 2px solid #b7ef67;
+      outline-offset: 4px;
+    }
+
+    .animation-bp-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #202820;
+    }
+
+    .animation-bp-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 17px;
+    }
+
+    .animation-bp-caption strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .animation-bp-caption span {
+      color: #aab3a8;
+      font: 9px "DM Mono", monospace;
+      letter-spacing: .06em;
+    }
+
+    .animation-bp-arrow {
+      color: #b7ef67 !important;
+      font-size: 18px !important;
+    }
+  </style>
 </head>
+
 <body>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="Connor Mcintyre-Granger home">
@@ -47,7 +106,7 @@
         <p>Gameplay animation<br>Technical animation<br>Rigging &amp; tools</p>
         <div class="aside-rule"></div>
         <span class="mono-label">PORTFOLIO</span>
-        <p><a class="inline-link" href="https://EarlessEye43.github.io">EarlessEye43.github.io ↗</a></p>
+        <p><a class="inline-link" href="portfolio.html">Open Animation Blueprint ↗</a></p>
       </aside>
     </section>
 
@@ -74,120 +133,22 @@
       </div>
     </section>
 
-    <section class="graph-section section-wrap" id="graph">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">PORTFOLIO / CONTENT GRAPH</div>
-          <h2>Explore the work.</h2>
-        </div>
-        <p class="heading-note">
-          Select a node to open it. Choose Personal Projects to reveal its
-          connected project categories.
-        </p>
-      </div>
-
-      <div class="graph-shell">
-        <div class="graph-toolbar">
-          <div class="graph-tab">
-            <span class="tab-icon">⌘</span> PORTFOLIO_INDEX <span class="tab-close">×</span>
-          </div>
-          <div class="graph-tools">
-            <span class="graph-indicator"><i></i> INTERACTIVE GRAPH</span>
-            <button class="tool-button" id="zoomOut" type="button" aria-label="Zoom out">−</button>
-            <span class="zoom-value" id="zoomValue">100%</span>
-            <button class="tool-button" id="zoomIn" type="button" aria-label="Zoom in">+</button>
-            <button class="tool-button fit-button" id="fitGraph" type="button" aria-label="Reset graph view">Fit</button>
-          </div>
-        </div>
-
-        <div class="graph-viewport" id="graphViewport"
-             aria-label="Interactive Blueprint-style portfolio graph. Use mouse or touch to explore.">
-          <div class="graph-canvas" id="graphCanvas">
-            <svg class="wires" viewBox="0 0 1000 460" aria-hidden="true">
-              <path class="wire wire-blue" d="M 245 218 C 292 218, 283 143, 335 143"/>
-              <path class="wire wire-orange" d="M 245 218 C 292 218, 283 286, 335 286"/>
-              <path class="wire wire-purple child-wire" d="M 555 286 C 598 286, 594 250, 640 250"/>
-              <path class="wire wire-green child-wire" d="M 555 286 C 598 286, 594 336, 640 336"/>
-              <circle class="wire-dot dot-blue" cx="290" cy="205" r="4"/>
-              <circle class="wire-dot dot-orange" cx="290" cy="230" r="4"/>
-              <circle class="wire-dot dot-purple child-wire" cx="598" cy="270" r="4"/>
-              <circle class="wire-dot dot-green child-wire" cx="598" cy="318" r="4"/>
-            </svg>
-
-            <div class="graph-root">
-              <span class="node-title"><span class="node-symbol">▶</span> PORTFOLIO · START</span>
-              <span class="node-body">Connor Mcintyre-Granger</span>
-              <span class="pin-row"><i class="pin pin-white"></i> Animation work</span>
-              <span class="pin output"><i class="pin pin-white"></i> Browse portfolio</span>
-            </div>
-
-            <a class="category-node node-third-year"
-               href="third-year.html"
-               data-detail="Open the Third Year portfolio.">
-              <span class="node-title"><span class="node-symbol">03</span> THIRD YEAR</span>
-              <span class="node-body">Animation projects &amp; studies</span>
-              <span class="pin-row"><i class="pin pin-blue"></i> View third-year work</span>
-              <span class="node-open">OPEN SECTION <span>↗</span></span>
-            </a>
-
-            <button class="category-node node-personal"
-                    id="personalToggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="personalChildren"
-                    data-detail="Click to reveal Gameplay Animations and Tech Animations.">
-              <span class="node-title"><span class="node-symbol">✦</span> PERSONAL PROJECTS</span>
-              <span class="node-body">Independent work &amp; experiments</span>
-              <span class="pin-row"><i class="pin pin-orange"></i> Expand project types</span>
-              <span class="node-open">CLICK TO EXPAND <span class="expand-indicator">＋</span></span>
-            </button>
-
-            <div class="personal-children" id="personalChildren" aria-hidden="true">
-              <a class="category-node child-node node-gameplay"
-                 href="gameplay-animations.html"
-                 tabindex="-1"
-                 data-detail="Open Gameplay Animations.">
-                <span class="node-title"><span class="node-symbol">∿</span> GAMEPLAY ANIMATIONS</span>
-                <span class="node-body">Character motion &amp; gameplay</span>
-                <span class="pin-row"><i class="pin pin-purple"></i> View gameplay work</span>
-                <span class="node-open">OPEN SECTION <span>↗</span></span>
-              </a>
-
-              <a class="category-node child-node node-tech"
-                 href="tech-animations.html"
-                 tabindex="-1"
-                 data-detail="Open Tech Animations.">
-                <span class="node-title"><span class="node-symbol">ƒ</span> TECH ANIMATIONS</span>
-                <span class="node-body">Animation systems &amp; tools</span>
-                <span class="pin-row"><i class="pin pin-green"></i> View technical work</span>
-                <span class="node-open">OPEN SECTION <span>↗</span></span>
-              </a>
-            </div>
-          </div>
-
-          <div class="graph-tooltip" id="graphTooltip" role="status" aria-live="polite">
-            Select a node to explore the portfolio.
-          </div>
-          <div class="graph-hint">DRAG TO PAN <span>·</span> SCROLL TO ZOOM <span>·</span> SELECT A NODE</div>
-        </div>
-
-        <div class="graph-status">
-          <span><i class="status-square"></i> 2 main sections</span>
-          <span>Personal Projects expands into two categories</span>
-          <span class="graph-status-right">BLUEPRINT-STYLE CONTENT MAP</span>
-        </div>
-      </div>
-
-      <div class="mobile-category-links" aria-label="Portfolio sections">
-        <a href="third-year.html">Third Year <span>↗</span></a>
-        <button type="button" id="mobilePersonalToggle" aria-expanded="false">
-          Personal Projects <span>＋</span>
-        </button>
-        <div class="mobile-children" id="mobileChildren" hidden>
-          <a href="gameplay-animations.html">Gameplay Animations <span>↗</span></a>
-          <a href="tech-animations.html">Tech Animations <span>↗</span></a>
-        </div>
-      </div>
+    <section class="section-wrap" aria-label="Open the Animation Blueprint portfolio">
+      <a class="animation-bp-card" href="portfolio.html">
+        <!-- Replace the src with the path to your Animation BP photo. -->
+        <img
+          class="animation-bp-image"
+          src="images/animation-bp.jpg"
+          alt="Animation Blueprint preview — click to open the portfolio"
+        >
+        <span class="animation-bp-caption">
+          <span>
+            <strong>Animation Blueprint</strong>
+            <span>OPEN PORTFOLIO ASSET</span>
+          </span>
+          <span class="animation-bp-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
     </section>
 
     <section class="about-section section-wrap" id="about">
@@ -198,8 +159,7 @@
       <div class="about-copy">
         <p>
           I’m a technical animator interested in the space between animation,
-          tools, and production. Browse my Third Year work or expand Personal
-          Projects to see gameplay and technical animation categories.
+          tools, and production. Visit my portfolio to explore my animation work.
         </p>
         <a class="text-link" href="mailto:YOUR_EMAIL@example.com">Get in touch <span>↗</span></a>
       </div>

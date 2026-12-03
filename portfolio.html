@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111411">
+  <meta name="description" content="Connor Mcintyre-Granger's animation portfolio Blueprint.">
+  <title>Portfolio Blueprint — Connor Mcintyre-Granger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body class="blueprint-page">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Connor Mcintyre-Granger home">
+      <span class="brand-mark">CMG<span>.</span></span>
+      <span>TECHNICAL ANIMATOR</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html#showreel">Showreel</a>
+      <a href="portfolio.html" aria-current="page">Portfolio</a>
+      <a href="index.html#about">About</a>
+    </nav>
+
+    <a class="contact-link" href="mailto:YOUR_EMAIL@example.com">Contact <span>↗</span></a>
+  </header>
+
+  <main class="portfolio-editor section-wrap">
+    <a class="back-link" href="index.html">← Back to home</a>
+
+    <section class="editor-heading">
+      <div>
+        <div class="eyebrow"><span class="status-dot"></span> CONTENT BROWSER / CHARACTER BLUEPRINT</div>
+        <h1>Portfolio Blueprint</h1>
+        <p>Open a section to explore animation and technical work.</p>
+      </div>
+      <div class="asset-badge"><span>◆</span> BP_CMGR_PORTFOLIO</div>
+    </section>
+
+    <section class="character-panel" aria-label="Character Blueprint preview">
+      <div class="character-preview">
+        <div class="preview-topline"><span>CHARACTER PREVIEW</span><span>VIEWPORT / 01</span></div>
+        <!-- Replace this placeholder with your own photo when available. -->
+        <div class="portrait-placeholder" role="img" aria-label="Placeholder for Connor's portrait">
+          <span class="portrait-symbol">CMG</span>
+          <span>ADD YOUR PHOTO HERE</span>
+        </div>
+        <div class="preview-footer"><span>BP_CMGR_CHARACTER</span><span>● READY</span></div>
+      </div>
+
+      <div class="character-info">
+        <div class="eyebrow">BLUEPRINT CHARACTER / OWNER</div>
+        <h2>Connor Mcintyre-Granger</h2>
+        <p class="character-role">Technical Animator</p>
+        <div class="info-divider"></div>
+        <div class="info-row"><span>FOCUS</span><span>Animation · Rigging · Tools</span></div>
+        <div class="info-row"><span>ASSET TYPE</span><span>Portfolio Blueprint</span></div>
+        <div class="info-row"><span>STATUS</span><span class="ready-text">Ready to explore</span></div>
+      </div>
+    </section>
+
+    <section class="blueprint-section">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">EVENT GRAPH / PORTFOLIO CONTENT</div>
+          <h2>Explore the work.</h2>
+        </div>
+        <p class="heading-note">Click Personal Projects to reveal its connected animation categories.</p>
+      </div>
+
+      <div class="graph-shell portfolio-graph-shell">
+        <div class="graph-toolbar">
+          <div class="graph-tab"><span class="tab-icon">⌘</span> BP_CMGR_PORTFOLIO <span class="tab-close">×</span></div>
+          <div class="graph-tools">
+            <span class="graph-indicator"><i></i> INTERACTIVE GRAPH</span>
+            <button class="tool-button" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+            <span class="zoom-value" id="zoomValue">100%</span>
+            <button class="tool-button" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+            <button class="tool-button fit-button" id="fitGraph" type="button">Fit</button>
+          </div>
+        </div>
+
+        <div class="graph-viewport portfolio-graph-viewport" id="graphViewport"
+             aria-label="Interactive portfolio Blueprint graph. Drag to pan and scroll to zoom.">
+          <div class="graph-canvas portfolio-graph-canvas" id="graphCanvas">
+            <svg class="wires portfolio-wires" viewBox="0 0 1500 760" aria-hidden="true">
+              <path class="wire wire-blue" d="M 390 350 C 470 350, 460 230, 555 230"/>
+              <path class="wire wire-orange" d="M 390 350 C 470 350, 460 495, 555 495"/>
+              <path class="wire wire-purple child-wire" d="M 940 495 C 1010 495, 1000 400, 1090 400"/>
+              <path class="wire wire-green child-wire" d="M 940 495 C 1010 495, 1000 590, 1090 590"/>
+              <circle class="wire-dot dot-blue" cx="475" cy="320" r="7"/>
+              <circle class="wire-dot dot-orange" cx="475" cy="380" r="7"/>
+              <circle class="wire-dot dot-purple child-wire" cx="1028" cy="456" r="7"/>
+              <circle class="wire-dot dot-green child-wire" cx="1028" cy="535" r="7"/>
+            </svg>
+
+            <div class="graph-root large-node">
+              <span class="node-title"><span class="node-symbol">▶</span> PORTFOLIO / START</span>
+              <span class="node-body">Connor Mcintyre-Granger</span>
+              <span class="pin-row"><i class="pin pin-white"></i> Technical Animator</span>
+              <span class="pin output"><i class="pin pin-white"></i> Browse portfolio</span>
+            </div>
+
+            <a class="category-node node-third-year large-node"
+               href="third-year.html"
+               data-detail="Open the Third Year portfolio.">
+              <span class="node-title"><span class="node-symbol">03</span> THIRD YEAR</span>
+              <span class="node-body">Animation projects and studies</span>
+              <span class="pin-row"><i class="pin pin-blue"></i> View third-year work</span>
+              <span class="node-open">OPEN SECTION <span>↗</span></span>
+            </a>
+
+            <button class="category-node node-personal large-node"
+                    id="personalToggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="personalChildren"
+                    data-detail="Click to reveal Gameplay Animations and Tech Animations.">
+              <span class="node-title"><span class="node-symbol">✦</span> PERSONAL PROJECTS</span>
+              <span class="node-body">Independent work and experiments</span>
+              <span class="pin-row"><i class="pin pin-orange"></i> Expand project categories</span>
+              <span class="node-open">CLICK TO EXPAND <span class="expand-indicator">＋</span></span>
+            </button>
+
+            <div class="personal-children" id="personalChildren" aria-hidden="true">
+              <a class="category-node child-node node-gameplay large-node"
+                 href="gameplay-animations.html"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 tabindex="-1"
+                 data-detail="Open Gameplay Animations in a new tab.">
+                <span class="node-title"><span class="node-symbol">∿</span> GAMEPLAY ANIMATIONS</span>
+                <span class="node-body">Character motion and gameplay</span>
+                <span class="pin-row"><i class="pin pin-purple"></i> View gameplay work</span>
+                <span class="node-open">OPEN IN NEW TAB <span>↗</span></span>
+              </a>
+
+              <a class="category-node child-node node-tech large-node"
+                 href="tech-animations.html"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 tabindex="-1"
+                 data-detail="Open Tech Animations in a new tab.">
+                <span class="node-title"><span class="node-symbol">ƒ</span> TECH ANIMATIONS</span>
+                <span class="node-body">Animation systems and tools</span>
+                <span class="pin-row"><i class="pin pin-green"></i> View technical work</span>
+                <span class="node-open">OPEN IN NEW TAB <span>↗</span></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="graph-tooltip" id="graphTooltip" role="status" aria-live="polite">
+            Select a node to explore the portfolio.
+          </div>
+          <div class="graph-hint">DRAG TO PAN <span>·</span> SCROLL TO ZOOM</div>
+        </div>
+
+        <div class="graph-status">
+          <span><i class="status-square"></i> 2 main sections</span>
+          <span>Personal Projects expands into two categories</span>
+          <span class="graph-status-right">CHARACTER BLUEPRINT / EVENT GRAPH</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer section-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">CMG<span>.</span></span></a>
+    <span>© <span id="year"></span> Connor Mcintyre-Granger · Technical Animator</span>
+    <a href="index.html">BACK TO HOME <span>↗</span></a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<!-- TODO: Add a personal photo later.
+     Replace the .portrait-placeholder block with an <img> element,
+     and add the portrait image styling to portfolio.css. -->

@@ -1,0 +1,295 @@
+.portfolio-editor {
+  padding-top: 32px;
+  padding-bottom: 70px;
+}
+
+.editor-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 23px;
+}
+
+.editor-heading h1 {
+  margin: 10px 0 6px;
+  font-size: clamp(34px, 5vw, 52px);
+  letter-spacing: -.055em;
+}
+
+.editor-heading p {
+  margin: 0;
+  color: #aab3a8;
+  font-size: 12px;
+}
+
+.asset-badge {
+  padding: 10px 12px;
+  border: 1px solid #394239;
+  border-radius: 4px;
+  color: #cbd4c7;
+  font: 9px var(--mono);
+}
+
+.asset-badge span { color: var(--green); }
+
+.character-panel {
+  display: grid;
+  grid-template-columns: minmax(220px, 310px) 1fr;
+  gap: 22px;
+  padding: 18px;
+  border: 1px solid #394239;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #202620, #171b18);
+  box-shadow: 0 14px 45px #0004;
+}
+
+.character-preview {
+  padding: 9px;
+  border: 1px solid #364037;
+  border-radius: 5px;
+  background: #111511;
+}
+
+.preview-topline,
+.preview-footer {
+  display: flex;
+  justify-content: space-between;
+  color: #98a394;
+  font: 8px var(--mono);
+  letter-spacing: .06em;
+}
+
+.portrait-placeholder {
+  min-height: 180px;
+  margin: 9px 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  border: 1px dashed #64735c;
+  background:
+    radial-gradient(ellipse at center, #394a35 0%, #202820 42%, #141814 100%);
+  color: #bac7b4;
+  font: 9px var(--mono);
+  letter-spacing: .08em;
+}
+
+.portrait-symbol {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b7ef6788;
+  border-radius: 50%;
+  color: var(--green);
+  background: #11171188;
+  font: 20px var(--mono);
+}
+
+.preview-footer span:last-child,
+.ready-text { color: var(--green); }
+
+.character-info {
+  align-self: center;
+  padding: 10px 15px;
+}
+
+.character-info h2 {
+  margin: 10px 0 4px;
+  font-size: clamp(22px, 3vw, 34px);
+  letter-spacing: -.04em;
+}
+
+.character-role {
+  margin: 0;
+  color: #b7c1b3;
+  font-size: 13px;
+}
+
+.info-divider {
+  height: 1px;
+  margin: 20px 0 11px;
+  background: #343d35;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 8px 0;
+  color: #d1d8ce;
+  font-size: 10px;
+}
+
+.info-row span:first-child {
+  color: #899487;
+  font: 8px var(--mono);
+}
+
+.blueprint-section { padding-top: 38px; }
+
+.portfolio-graph-shell { overflow: hidden; }
+
+.portfolio-graph-viewport {
+  height: 680px;
+  overflow: hidden;
+}
+
+.portfolio-graph-canvas {
+  width: 1500px;
+  height: 760px;
+  left: 50%;
+  top: 50%;
+}
+
+.portfolio-wires {
+  width: 1500px;
+  height: 760px;
+}
+
+.large-node {
+  width: 385px;
+  min-height: 180px;
+  padding: 18px 20px;
+  gap: 13px;
+  font-size: 13px;
+}
+
+.large-node .node-title {
+  font-size: 12px;
+}
+
+.large-node .node-body {
+  font-size: 14px;
+}
+
+.large-node .pin-row,
+.large-node .node-open {
+  font-size: 10px;
+}
+
+.graph-root.large-node {
+  left: 70px;
+  top: 270px;
+}
+
+.node-third-year.large-node {
+  left: 555px;
+  top: 150px;
+}
+
+.node-personal.large-node {
+  left: 555px;
+  top: 415px;
+}
+
+.personal-children {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.personal-children.is-expanded {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.node-gameplay.large-node {
+  left: 1090px;
+  top: 310px;
+  border-top-color: var(--purple);
+}
+
+.node-gameplay .node-symbol { color: var(--purple); }
+
+.node-tech.large-node {
+  left: 1090px;
+  top: 500px;
+  border-top-color: var(--green);
+}
+
+.node-tech .node-symbol { color: var(--green); }
+
+.child-node {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.personal-children.is-expanded .child-node {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.personal-children.is-expanded .node-tech {
+  transition-delay: .06s;
+}
+
+.child-wire {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.portfolio-graph-canvas:has(.personal-children.is-expanded) .child-wire {
+  opacity: .9;
+}
+
+.node-personal[aria-expanded="true"] {
+  border-color: var(--green);
+  background: #283129;
+  box-shadow: 0 0 0 2px #b7ef6733, 0 12px 28px #0008;
+}
+
+.large-node:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .editor-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .character-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .character-preview { max-width: 420px; width: 100%; }
+  .character-info { padding: 7px 2px; }
+
+  .portfolio-graph-viewport {
+    height: 600px;
+    overflow: auto;
+    touch-action: pan-x pan-y;
+  }
+
+  .portfolio-graph-canvas {
+    left: 12px;
+    top: 12px;
+    transform: none !important;
+  }
+
+  .portfolio-graph-shell .graph-status > span:nth-child(2) {
+    display: none;
+  }
+
+  .portfolio-graph-shell .graph-hint {
+    max-width: 45%;
+    text-align: right;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .portfolio-graph-viewport { height: 520px; }
+}
+
+/* TODO: Add portrait image styling when a personal photo is available. */

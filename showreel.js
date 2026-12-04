@@ -8,7 +8,7 @@
     const showreelUrl = "https://www.youtube.com/embed/VIDEO_ID";
 */
 
-const showreelUrl = "";
+const showreelUrl = "Videos/ShowReel.mp4";
 
 const showreelFrame = document.querySelector("#showreelFrame");
 const showreelPlaceholder = document.querySelector("#showreelPlaceholder");

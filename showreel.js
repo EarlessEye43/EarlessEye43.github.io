@@ -16,11 +16,6 @@ const showreelVideo = document.querySelector("#showreelVideo");
 
 if (showreelUrl && showreelFrame && showreelVideo) {
   showreelPlaceholder.hidden = true;
-video.src = showreelUrl;
-
-video.addEventListener("error", () => {
-  console.error("Video error:", video.error?.code, video.error?.message);
-});
 
   if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(showreelUrl)) {
     const video = document.createElement("video");

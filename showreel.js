@@ -25,6 +25,9 @@ if (showreelUrl && showreelFrame && showreelVideo) {
     video.src = showreelUrl;
     video.setAttribute("aria-label", "Connor Mcintyre-Granger animation showreel");
     showreelVideo.append(video);
+video.addEventListener("error", () => {
+  console.error("Video error:", video.error?.code, video.error?.message);
+});
   } else {
     const iframe = document.createElement("iframe");
     iframe.src = showreelUrl;

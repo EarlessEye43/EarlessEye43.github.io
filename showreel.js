@@ -2,7 +2,7 @@
   To add your showreel, set the URL below.
 
   For a direct video file:
-    const showreelUrl = "videos/showreel.mp4";
+    const showreelUrl = "Videos/ShowReel.mp4";
 
   For YouTube or Vimeo, replace the placeholder with an embed URL, such as:
     const showreelUrl = "https://www.youtube.com/embed/VIDEO_ID";

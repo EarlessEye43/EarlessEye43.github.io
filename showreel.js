@@ -9,7 +9,9 @@
 */
 
 const showreelUrl = "Videos/ShowReel.mp4";
-
+video.addEventListener("error", () => {
+  console.log("Video error:", video.error?.code, video.error?.message);
+});
 const showreelFrame = document.querySelector("#showreelFrame");
 const showreelPlaceholder = document.querySelector("#showreelPlaceholder");
 const showreelVideo = document.querySelector("#showreelVideo");

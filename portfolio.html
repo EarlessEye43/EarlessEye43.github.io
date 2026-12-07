@@ -4,17 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111411">
-  <meta name="description" content="Connor Mcintyre-Granger's animation portfolio Blueprint.">
-  <title>Portfolio Blueprint — Connor Mcintyre-Granger</title>
+  <meta name="description" content="Connor McIntyre-Granger's animation portfolio Blueprint.">
+  <title>Portfolio Blueprint — Connor McIntyre-Granger</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="portfolio.css">
 </head>
+
 <body class="blueprint-page">
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="Connor Mcintyre-Granger home">
+    <a class="brand" href="index.html" aria-label="Connor McIntyre-Granger home">
       <span class="brand-mark">CMG<span>.</span></span>
       <span>TECHNICAL ANIMATOR</span>
     </a>
@@ -25,7 +27,9 @@
       <a href="index.html#about">About</a>
     </nav>
 
-    <a class="contact-link" href="mailto:YOUR_EMAIL@example.com">Contact <span>↗</span></a>
+    <a class="contact-link" href="mailto:connormcintyregranger@gmail.com">
+      Contact <span>↗</span>
+    </a>
   </header>
 
   <main class="portfolio-editor section-wrap">
@@ -42,18 +46,23 @@
 
     <section class="character-panel" aria-label="Character Blueprint preview">
       <div class="character-preview">
-        <div class="preview-topline"><span>CHARACTER PREVIEW</span><span>VIEWPORT / 01</span></div>
-        <!-- Replace this placeholder with your own photo when available. -->
+        <div class="preview-topline">
+          <span>CHARACTER PREVIEW</span>
+          <span>VIEWPORT / 01</span>
+        </div>
         <div class="portrait-placeholder" role="img" aria-label="Placeholder for Connor's portrait">
           <span class="portrait-symbol">CMG</span>
           <span>ADD YOUR PHOTO HERE</span>
         </div>
-        <div class="preview-footer"><span>BP_CMGR_CHARACTER</span><span>● READY</span></div>
+        <div class="preview-footer">
+          <span>BP_CMGR_CHARACTER</span>
+          <span>● READY</span>
+        </div>
       </div>
 
       <div class="character-info">
         <div class="eyebrow">BLUEPRINT CHARACTER / OWNER</div>
-        <h2>Connor Mcintyre-Granger</h2>
+        <h2>Connor McIntyre-Granger</h2>
         <p class="character-role">Technical Animator</p>
         <div class="info-divider"></div>
         <div class="info-row"><span>FOCUS</span><span>Animation · Rigging · Tools</span></div>
@@ -73,7 +82,9 @@
 
       <div class="graph-shell portfolio-graph-shell">
         <div class="graph-toolbar">
-          <div class="graph-tab"><span class="tab-icon">⌘</span> BP_CMGR_PORTFOLIO <span class="tab-close">×</span></div>
+          <div class="graph-tab">
+            <span class="tab-icon">⌘</span> BP_CMGR_PORTFOLIO <span class="tab-close">×</span>
+          </div>
           <div class="graph-tools">
             <span class="graph-indicator"><i></i> INTERACTIVE GRAPH</span>
             <button class="tool-button" id="zoomOut" type="button" aria-label="Zoom out">−</button>
@@ -83,9 +94,11 @@
           </div>
         </div>
 
-        <div class="graph-viewport portfolio-graph-viewport" id="graphViewport"
+        <div class="graph-viewport portfolio-graph-viewport"
+             id="graphViewport"
              aria-label="Interactive portfolio Blueprint graph. Drag to pan and scroll to zoom.">
           <div class="graph-canvas portfolio-graph-canvas" id="graphCanvas">
+
             <svg class="wires portfolio-wires" viewBox="0 0 1500 760" aria-hidden="true">
               <path class="wire wire-blue" d="M 390 350 C 470 350, 460 230, 555 230"/>
               <path class="wire wire-orange" d="M 390 350 C 470 350, 460 495, 555 495"/>
@@ -99,9 +112,9 @@
 
             <div class="graph-root large-node">
               <span class="node-title"><span class="node-symbol">▶</span> PORTFOLIO / START</span>
-              <span class="node-body">Connor Mcintyre-Granger</span>
-              <span class="pin-row"><i class="pin pin-white"></i> Technical Animator</span>
-              <span class="pin output"><i class="pin pin-white"></i> Browse portfolio</span>
+              <span class="node-body">Connor McIntyre-Granger</span>
+              <span class="pin-row"><i class="pin"></i> Technical Animator</span>
+              <span class="pin output"><i class="pin"></i> Browse portfolio</span>
             </div>
 
             <a class="category-node node-third-year large-node"
@@ -117,26 +130,33 @@
                     id="personalToggle"
                     type="button"
                     aria-expanded="false"
-                    aria-controls="personalChildren"
-                    data-detail="Click to reveal Gameplay Animations and Tech Animations.">
+                    aria-controls="personalChildren">
               <span class="node-title"><span class="node-symbol">✦</span> PERSONAL PROJECTS</span>
               <span class="node-body">Independent work and experiments</span>
               <span class="pin-row"><i class="pin pin-orange"></i> Expand project categories</span>
-              <span class="node-open">CLICK TO EXPAND <span class="expand-indicator">＋</span></span>
+              <span class="node-open">
+                <span class="expand-label">CLICK TO EXPAND</span>
+                <span class="expand-indicator">＋</span>
+              </span>
             </button>
 
             <div class="personal-children" id="personalChildren" aria-hidden="true">
               <a class="category-node child-node node-gameplay large-node"
                  href="gameplay-animations.html"
-                <a class="category-node child-node node-gameplay large-node"
+                 tabindex="-1">
+                <span class="node-title"><span class="node-symbol">ƒ</span> GAMEPLAY ANIMATIONS</span>
+                <span class="node-body">Gameplay animation projects</span>
+                <span class="pin-row"><i class="pin pin-purple"></i> View gameplay work</span>
+                <span class="node-open">OPEN SECTION <span>↗</span></span>
+              </a>
 
-   href="gameplay-animations.html"
-   rel="noopener noreferrer"
-   tabindex="-1">
-                <span class="node-title"><span class="node-symbol">ƒ</span> TECH ANIMATIONS</span>
+              <a class="category-node child-node node-tech large-node"
+                 href="tech-animations.html"
+                 tabindex="-1">
+                <span class="node-title"><span class="node-symbol">⚙</span> TECH ANIMATIONS</span>
                 <span class="node-body">Animation systems and tools</span>
-                <span class="pin-row"><i class="pin pin-green"></i> View technical work</span>
-                <span class="node-open">OPEN IN NEW TAB <span>↗</span></span>
+                <span class="pin-row"><i class="pin"></i> View technical work</span>
+                <span class="node-open">OPEN SECTION <span>↗</span></span>
               </a>
             </div>
           </div>
@@ -157,14 +177,40 @@
   </main>
 
   <footer class="footer section-wrap">
-    <a class="brand" href="index.html"><span class="brand-mark">CMG<span>.</span></span></a>
-    <span>© <span id="year"></span> Connor Mcintyre-Granger · Technical Animator</span>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CMG<span>.</span></span>
+    </a>
+    <span>© <span id="year"></span> Connor McIntyre-Granger · Technical Animator</span>
     <a href="index.html">BACK TO HOME <span>↗</span></a>
   </footer>
+
+  <script>
+    const personalToggle = document.getElementById("personalToggle");
+    const personalChildren = document.getElementById("personalChildren");
+
+    personalToggle.addEventListener("click", () => {
+      const expanded = personalToggle.getAttribute("aria-expanded") === "true";
+      const nextExpanded = !expanded;
+
+      personalToggle.setAttribute("aria-expanded", String(nextExpanded));
+      personalChildren.classList.toggle("is-expanded", nextExpanded);
+      personalChildren.setAttribute("aria-hidden", String(!nextExpanded));
+
+      personalChildren.querySelectorAll("a").forEach(link => {
+        link.tabIndex = nextExpanded ? 0 : -1;
+      });
+
+      const label = personalToggle.querySelector(".expand-label");
+      const indicator = personalToggle.querySelector(".expand-indicator");
+
+      if (label) label.textContent = nextExpanded ? "CLICK TO COLLAPSE" : "CLICK TO EXPAND";
+      if (indicator) indicator.textContent = nextExpanded ? "−" : "＋";
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 
   <script src="script.js"></script>
 </body>
 </html>
-<!-- TODO: Add a personal photo later.
-     Replace the .portrait-placeholder block with an <img> element,
-     and add the portrait image styling to portfolio.css. -->
+``

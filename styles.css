@@ -90,6 +90,44 @@ button { font: inherit; }
 .contact-link { color: var(--text); }
 .contact-link span { color: var(--green); margin-left: 5px; }
 
+/* Contact details: phone (tel:) alongside email (mailto:) */
+.contact-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #bcc2bb;
+  font-size: 11px;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  transition: color .2s;
+}
+
+.contact-item:hover { color: var(--green); }
+
+.contact-item--phone {
+  color: var(--text);
+  font: 11px var(--mono);
+  letter-spacing: .04em;
+}
+
+.contact-item--phone:hover { color: var(--green); }
+
+.contact-item--email { color: #d1d6cf; }
+.contact-item--email:hover { color: var(--green); }
+
+.contact-icon {
+  color: var(--green);
+  font-size: 11px;
+  line-height: 1;
+}
+
 .hero {
   min-height: 430px;
   padding-top: 88px;
@@ -282,13 +320,16 @@ button { font: inherit; }
 .graph-viewport.dragging { cursor: grabbing; }
 
 .graph-canvas {
+  --pan-x: 0px;
+  --pan-y: 0px;
+  --zoom: 1;
   position: absolute;
   width: 1000px;
   height: 430px;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  transform-origin: center;
+  left: 0;
+  top: 0;
+  transform: translate(var(--pan-x), var(--pan-y)) scale(var(--zoom));
+  transform-origin: 0 0;
 }
 
 .wires {
@@ -531,6 +572,31 @@ button { font: inherit; }
   margin-top: 10px;
 }
 
+/* Hero + about contact links sit at body text-link size */
+.hero-actions .contact-item,
+.about-copy .contact-item {
+  color: #d1d6cf;
+  font-size: 12px;
+}
+
+.hero-actions .contact-item--phone,
+.about-copy .contact-item--phone {
+  color: #d1d6cf;
+  font-size: 12px;
+}
+
+/* CTA: email button with the phone number beside it */
+.cta-contact {
+  position: relative;
+  margin-top: 18px;
+  gap: 18px;
+}
+
+.cta-contact .contact-item--phone {
+  color: #d1d6cf;
+  font-size: 12px;
+}
+
 .cta-orbit {
   position: absolute;
   width: 310px;
@@ -559,6 +625,7 @@ button { font: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 14px;
   color: #9ba49a;
   font: 9px var(--mono);
@@ -566,6 +633,12 @@ button { font: inherit; }
 
 .footer > a:last-child { color: #d0d7ce; }
 .footer > a:last-child span { color: var(--green); }
+
+/* Footer contact details */
+.footer .contact-group { gap: 12px; }
+.footer .contact-item { font-size: 10px; }
+.footer .contact-item--phone { font-size: 10px; }
+.footer .contact-icon { font-size: 10px; }
 
 .category-main {
   min-height: calc(100vh - 150px);
@@ -743,6 +816,12 @@ button { font: inherit; }
   .topbar nav a,
   .contact-link { font-size: 10px; }
 
+  .topbar .contact-group { gap: 10px; }
+  .topbar .contact-item { font-size: 10px; }
+  .topbar .contact-item--phone { font-size: 10px; }
+  .contact-email-text { display: none; }
+  .contact-icon { font-size: 10px; }
+
   .hero {
     min-height: auto;
     padding-top: 70px;
@@ -758,14 +837,7 @@ button { font: inherit; }
 
   .graph-viewport {
     height: 420px;
-    overflow-x: auto;
-    overflow-y: hidden;
-  }
-
-  .graph-canvas {
-    left: 15px;
-    top: 0;
-    transform-origin: top left;
+    overflow: hidden;
   }
 
   .graph-tools .graph-indicator { display: none; }
@@ -802,10 +874,22 @@ button { font: inherit; }
   .topbar nav { margin-left: auto; }
   .topbar nav a { font-size: 9px; }
   .contact-link { margin-left: 12px; white-space: nowrap; }
-  .graph-tab { padding-inline: 9px; }
-  .fit-button { display: none; }
+  /* Room for the zoom controls + Fit button on narrow screens */
+  .graph-tab { font-size: 8px; gap: 6px; padding-inline: 7px; }
+  .tab-icon { font-size: 11px; }
+  .tab-close { font-size: 12px; }
+  .graph-tools { padding: 0 8px; gap: 5px; }
+  .tool-button { width: 23px; }
+  .zoom-value { width: 30px; }
+  .fit-button { width: 32px; }
   .category-hero { grid-template-columns: 1fr; }
   .footer { flex-wrap: wrap; justify-content: center; padding: 20px 0; text-align: center; }
+}
+
+@media (max-width: 360px) {
+  /* Drop the window title so the zoom controls always fit */
+  .graph-tab .tab-label { display: none; }
+  .graph-tab { padding-inline: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1154,15 +1238,8 @@ button { font: inherit; }
 
   .graph-viewport {
     height: 440px;
-    overflow: auto;
-    touch-action: pan-x pan-y;
-  }
-
-  .graph-canvas {
-    left: 12px;
-    top: 10px;
-    transform: none !important;
-    transform-origin: top left;
+    overflow: hidden;
+    touch-action: none;
   }
 
   .graph-viewport.dragging { cursor: auto; }

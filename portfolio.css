@@ -139,8 +139,8 @@
 .portfolio-graph-canvas {
   width: 1500px;
   height: 760px;
-  left: 50%;
-  top: 50%;
+  left: 0;
+  top: 0;
 }
 
 .portfolio-wires {
@@ -262,14 +262,8 @@
 
   .portfolio-graph-viewport {
     height: 600px;
-    overflow: auto;
-    touch-action: pan-x pan-y;
-  }
-
-  .portfolio-graph-canvas {
-    left: 12px;
-    top: 12px;
-    transform: none !important;
+    overflow: hidden;
+    touch-action: none;
   }
 
   .portfolio-graph-shell .graph-status > span:nth-child(2) {

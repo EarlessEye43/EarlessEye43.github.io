@@ -2,13 +2,13 @@
   To add your showreel, set the URL below.
 
   For a direct video file:
-    const showreelUrl = "videos/showreel.mp4";
+    const showreelUrl = "Videos/ShowReel.mp4";
 
   For YouTube or Vimeo, replace the placeholder with an embed URL, such as:
     const showreelUrl = "https://www.youtube.com/embed/VIDEO_ID";
 */
 
-const showreelUrl = "";
+const showreelUrl = "Videos/test2.mp4";
 
 const showreelFrame = document.querySelector("#showreelFrame");
 const showreelPlaceholder = document.querySelector("#showreelPlaceholder");
@@ -25,6 +25,9 @@ if (showreelUrl && showreelFrame && showreelVideo) {
     video.src = showreelUrl;
     video.setAttribute("aria-label", "Connor Mcintyre-Granger animation showreel");
     showreelVideo.append(video);
+video.addEventListener("error", () => {
+  console.error("Video error:", video.error?.code, video.error?.message);
+});
   } else {
     const iframe = document.createElement("iframe");
     iframe.src = showreelUrl;

@@ -122,6 +122,9 @@ button { font: inherit; }
 .contact-item--email { color: #d1d6cf; }
 .contact-item--email:hover { color: var(--green); }
 
+.contact-item--linkedin { color: #d1d6cf; }
+.contact-item--linkedin:hover { color: var(--green); }
+
 .contact-icon {
   color: var(--green);
   font-size: 11px;

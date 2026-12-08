@@ -353,15 +353,6 @@ button { font: inherit; }
 .wire-purple { stroke: var(--purple); }
 .wire-orange { stroke: var(--orange); }
 
-.wire-dot {
-  fill: #172019;
-  stroke-width: 2;
-}
-
-.dot-blue { stroke: var(--blue); }
-.dot-purple { stroke: var(--purple); }
-.dot-orange { stroke: var(--orange); }
-
 .graph-root,
 .category-node {
   position: absolute;

@@ -1005,9 +1005,13 @@ button { font: inherit; }
   visibility: hidden;
 }
 
+/* Wrapper stays click-through; only the child nodes take pointer input. */
 .personal-children.is-expanded {
-  pointer-events: auto;
   visibility: visible;
+}
+
+.personal-children.is-expanded .child-node {
+  pointer-events: auto;
 }
 
 .child-wire {

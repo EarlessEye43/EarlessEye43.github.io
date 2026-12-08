@@ -137,14 +137,14 @@
 }
 
 .portfolio-graph-canvas {
-  width: 1820px;
+  width: 1500px;
   height: 760px;
   left: 0;
   top: 0;
 }
 
 .portfolio-wires {
-  width: 1820px;
+  width: 1500px;
   height: 760px;
 }
 
@@ -198,7 +198,7 @@
 
 .node-gameplay.large-node {
   left: 1090px;
-  top: 270px;
+  top: 310px;
   border-top-color: var(--purple);
 }
 
@@ -209,16 +209,6 @@
   top: 500px;
   border-top-color: var(--green);
 }
-
-.node-third-year-link.large-node {
-  left: 1435px;
-  top: 385px;
-  border-top-color: var(--blue);
-}
-
-.node-third-year-link .node-symbol { color: var(--blue); }
-
-.eighth-node.child-node { transition-delay: .12s; }
 
 .node-tech .node-symbol { color: var(--green); }
 

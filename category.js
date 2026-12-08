@@ -64,7 +64,7 @@ const categoryData = {
   },
 
   "tech-animations": {
-    intro: "Technical animation work: rigs, animation systems, and workflow tools built to make artists faster.",
+    intro: "Technical animation work: a notify and animation layering system that drives combo blending, plus the rigs and tools behind it.",
     projects: [
       {
         title: "Rig Development",
@@ -74,6 +74,7 @@ const categoryData = {
         video: "assets/video/tech-01.mp4",
         url: ""
       },
+
       {
         title: "Rig Testing",
         type: "RIGGING",
@@ -82,30 +83,34 @@ const categoryData = {
         video: "assets/video/tech-02.mp4",
         url: ""
       },
+
       {
-        title: "Animation Systems",
-        type: "ANIMATION SYSTEMS",
-        description: "Graph and system setups that drive motion procedurally instead of key by key.",
+        title: "Combo Systems: Notify Driven Blending",
+        type: "COMBO SYSTEMS",
+        description: "Combos built from animation notifies rather than loops: each notify fires an animation layered on top of the current pose, so a chain can branch at any point without a new state per combination.",
         thumbnail: "assets/poster/tech-03.jpg",
         video: "assets/video/tech-03.mp4",
         url: ""
       },
+
       {
-        title: "Workflow Tool",
-        type: "ANIMATION TOOLS",
-        description: "A small tool that removes repetitive setup work so animators can stay in the pose.",
+        title: "Animation Layering",
+        type: "ANIMATION LAYERING",
+        description: "Upper and full-body layers blended in over the base pose, so attacks fire while locomotion, aim, and recovery keep running underneath.",
         thumbnail: "assets/poster/tech-04.jpg",
         video: "assets/video/tech-04.mp4",
         url: ""
       },
+
       {
         title: "Systems Breakdown",
         type: "BREAKDOWN",
-        description: "A walk through how the setup is put together and where each piece is driven from.",
+        description: "A walk through the setup: how the notifies, layers, and blends are wired together and where each piece is driven from.",
         thumbnail: "assets/poster/tech-05.jpg",
         video: "assets/video/tech-05.mp4",
         url: ""
       },
+
       {
         title: "Technical Study",
         type: "PROCEDURAL ANIMATION",

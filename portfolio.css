@@ -60,31 +60,17 @@
   letter-spacing: .06em;
 }
 
-.portrait-placeholder {
-  min-height: 180px;
+.portrait-frame {
   margin: 9px 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 12px;
-  border: 1px dashed #64735c;
-  background:
-    radial-gradient(ellipse at center, #394a35 0%, #202820 42%, #141814 100%);
-  color: #bac7b4;
-  font: 9px var(--mono);
-  letter-spacing: .08em;
+  overflow: hidden;
+  border: 1px solid #364037;
+  background: #111511;
 }
 
-.portrait-symbol {
-  width: 75px;
-  height: 75px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #b7ef6788;
-  border-radius: 50%;
-  color: var(--green);
-  background: #11171188;
-  font: 20px var(--mono);
+.portrait-image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .preview-footer span:last-child,
@@ -291,5 +277,3 @@
 
   .portfolio-graph-viewport { height: 520px; }
 }
-
-/* TODO: Add portrait image styling when a personal photo is available. */

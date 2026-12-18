@@ -1,2 +1,2 @@
 # EarlessEye43.github.io
-gg
+A portfolio of my tech animation work and projects.
